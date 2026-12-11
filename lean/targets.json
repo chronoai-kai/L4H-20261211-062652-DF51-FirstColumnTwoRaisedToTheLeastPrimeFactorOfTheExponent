@@ -24,6 +24,30 @@
           "value": "OEIS A343881 给出了其第一列的公式。本目标证明该公式，它也是合数行出现碰撞的关键。\n\n当指标为一时，条件化为：候选数的某个次幂（次数至少为一且小于行指数）是以行指数为次数的完全幂，且候选数大于一。由赋值判据，候选数素因子分解中的每个指数都必须是行指数除以它与该次数的最大公因数所得之商的倍数，而该商不小于行指数的最小素因子。最小值，即以二为底、以该最小素因子为次数的幂，可以取到。"
         }
       },
+      "review": {
+        "boundary_cases": "$n=2$: $T(2,1)=4$; $n$ prime gives $2^n$.",
+        "correspondence": {
+          "conclusion": "$T(n,1)=2^{\\ell}$.",
+          "correspondence": "For n ≥ 2, Nat.minFac n is the least prime divisor ℓ, and the statement is kageyT n 1 = 2^ℓ, matching Proposition (firstcolumn) verbatim. There are no extra hypotheses.",
+          "definitions": "$T(n,k)$ as in A343881; $\\ell$ the least prime divisor of $n$.",
+          "hypotheses": "$n\\ge2$.",
+          "reviewer": "site-review-zfWU51GQBqp0_c--30rr0foKfbSjJfBquXvyAuFhwbQ",
+          "scope": "Original curated target direct-e0938299223c610e80531889 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $T(n,k)$ be the least $m>k$ such that $k^xm^y=c^n$ for some integers $c\\ge1$ and $1\\le x,y<n$. If $\\ell$ is the least prime divisor of $n\\ge2$, then $T(n,1)=2^\\ell$."
+        },
+        "dependencies": "Valuation criterion.",
+        "domains": "$n$ natural, $n\\ge2$.",
+        "evidence": {
+          "audit_sha256": "b928da7ff060ee3a50a5a52dd64775fb26dd87a52919d254e651107c56ed61c8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "41a879dfcb6fc2c8fc915b376483a9327c30b46303390635c5c65ba587beb0ec"
+        },
+        "nonvacuity": "Any $n\\ge2$.",
+        "preparer": "site-publication-c183c533aeb2dc290958658b6b1c520baec07c40",
+        "reviewer": "site-review-zfWU51GQBqp0_c--30rr0foKfbSjJfBquXvyAuFhwbQ",
+        "source_sha256": "a05ce5e81382d57ec4fec55ba470c9335f8995167d7789b3eac8fa95bc1707cf",
+        "target_digest": "f9297b48097382f0f7125351fc90dcb4b668232f950aa4f3cd479ebea8c3ceaf"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "c183c533aeb2dc290958658b6b1c520baec07c40",
         "sha256": "a05ce5e81382d57ec4fec55ba470c9335f8995167d7789b3eac8fa95bc1707cf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f9297b48097382f0f7125351fc90dcb4b668232f950aa4f3cd479ebea8c3ceaf"
     }
   }
