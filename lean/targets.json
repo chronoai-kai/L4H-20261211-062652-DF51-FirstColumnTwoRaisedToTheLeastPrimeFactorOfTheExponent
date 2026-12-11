@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-062652-DF51-FirstColumnTwoRaisedToTheLeastPrimeFactorOfTheExponent",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $T(n,k)$ be the least $m>k$ such that $k^xm^y=c^n$ for some integers $c\\ge1$ and $1\\le x,y<n$. If $\\ell$ is the least prime divisor of $n\\ge2$, then $T(n,1)=2^\\ell$.",
+          "title": "First column: two raised to the least prime factor of the exponent",
+          "value": "OEIS A343881 states a formula for its first column. This target proves it, and it is the key to the collisions in composite rows.\n\nFor index one the condition reduces to requiring that some power of the candidate, with exponent at least one and below the row exponent, be a perfect power with the row exponent, where the candidate exceeds one. By the valuation criterion this forces every exponent in the prime factorization of the candidate to be a multiple of the row exponent divided by its greatest common divisor with that power's exponent, which is at least the least prime factor of the row exponent. The minimum, two raised to that least prime factor, is attained."
+        },
+        "zh": {
+          "statement": "设 $T(n,k)$ 为满足 $m>k$ 且存在整数 $c\\ge1$、$1\\le x,y<n$ 使 $k^xm^y=c^n$ 的最小 $m$。若 $\\ell$ 为 $n\\ge2$ 的最小素因子，则 $T(n,1)=2^\\ell$。",
+          "title": "第一列：以二为底、以指数的最小素因子为次数的幂",
+          "value": "OEIS A343881 给出了其第一列的公式。本目标证明该公式，它也是合数行出现碰撞的关键。\n\n当指标为一时，条件化为：候选数的某个次幂（次数至少为一且小于行指数）是以行指数为次数的完全幂，且候选数大于一。由赋值判据，候选数素因子分解中的每个指数都必须是行指数除以它与该次数的最大公因数所得之商的倍数，而该商不小于行指数的最小素因子。最小值，即以二为底、以该最小素因子为次数的幂，可以取到。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 242",
+        "path": "README.md",
+        "prior_credit": "Proved by Haobo Ma and Wenlin Zhang in this note. The formula expressing the first-column entry as two raised to the value of A020639 at the row exponent is stated in OEIS A343881.",
+        "revision": "c183c533aeb2dc290958658b6b1c520baec07c40",
+        "sha256": "a05ce5e81382d57ec4fec55ba470c9335f8995167d7789b3eac8fa95bc1707cf"
+      },
+      "state": "preparing",
+      "target_digest": "f9297b48097382f0f7125351fc90dcb4b668232f950aa4f3cd479ebea8c3ceaf"
+    }
+  }
 }
