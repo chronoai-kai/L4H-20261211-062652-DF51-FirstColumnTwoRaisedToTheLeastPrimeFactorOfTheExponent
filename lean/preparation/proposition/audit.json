@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "$n=2$: $T(2,1)=4$; $n$ prime gives $2^n$.\n\nRetained upstream correspondence argument: For n ≥ 2, Nat.minFac n is the least prime divisor ℓ, and the statement is kageyT n 1 = 2^ℓ, matching Proposition (firstcolumn) verbatim. There are no extra hypotheses.",
+      "clause": "curated-target",
+      "conclusion": "$T(n,1)=2^{\\ell}$.\n\nRetained upstream correspondence argument: For n ≥ 2, Nat.minFac n is the least prime divisor ℓ, and the statement is kageyT n 1 = 2^ℓ, matching Proposition (firstcolumn) verbatim. There are no extra hypotheses.",
+      "definitions": "$T(n,k)$ as in A343881; $\\ell$ the least prime divisor of $n$.\n\nRetained upstream correspondence argument: For n ≥ 2, Nat.minFac n is the least prime divisor ℓ, and the statement is kageyT n 1 = 2^ℓ, matching Proposition (firstcolumn) verbatim. There are no extra hypotheses.",
+      "dependencies": "Valuation criterion.\n\nRetained upstream correspondence argument: For n ≥ 2, Nat.minFac n is the least prime divisor ℓ, and the statement is kageyT n 1 = 2^ℓ, matching Proposition (firstcolumn) verbatim. There are no extra hypotheses.",
+      "hypotheses": "$n\\ge2$.\n\nRetained upstream correspondence argument: For n ≥ 2, Nat.minFac n is the least prime divisor ℓ, and the statement is kageyT n 1 = 2^ℓ, matching Proposition (firstcolumn) verbatim. There are no extra hypotheses.",
+      "nonvacuity": "Any $n\\ge2$.\n\nRetained upstream correspondence argument: For n ≥ 2, Nat.minFac n is the least prime divisor ℓ, and the statement is kageyT n 1 = 2^ℓ, matching Proposition (firstcolumn) verbatim. There are no extra hypotheses.",
+      "quantifiers": "For all $n\\ge2$.\n\nRetained upstream correspondence argument: For n ≥ 2, Nat.minFac n is the least prime divisor ℓ, and the statement is kageyT n 1 = 2^ℓ, matching Proposition (firstcolumn) verbatim. There are no extra hypotheses.",
+      "scope_and_credit": "Original curated target direct-e0938299223c610e80531889 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted. Proved by Haobo Ma and Wenlin Zhang in this note. The formula $T(n,1)=2^{A020639(n)}$ is stated in OEIS A343881.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "41a879dfcb6fc2c8fc915b376483a9327c30b46303390635c5c65ba587beb0ec",
+  "repository": "lean4human/L4H-20261211-062652-DF51-FirstColumnTwoRaisedToTheLeastPrimeFactorOfTheExponent",
+  "reviewer_operation": "site-review-zfWU51GQBqp0_c--30rr0foKfbSjJfBquXvyAuFhwbQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Reused the existing Mathesis independent curation audit verbatim; no fresh model review. Catalog 06f7bc7ff7892fa3ef8573c3224944aaa9936ba6 prepared-batch/kagey343881-powerproducts.json, original source 67dbb15a4d24b52f47bd1954d8a9733f5ffda8d2 at quote_1: bytes 10142..10212 sha256 3e61a31b713fe2ac69d36e2c0f25220ee4b5f8a9ecc2bec15de6f3817d9d5bfc, Target f9297b48097382f0f7125351fc90dcb4b668232f950aa4f3cd479ebea8c3ceaf. Upstream audit f4894657193bb4579a5b9539abebcbed9594577a192ca37f56a836d3dd77b747. Source and Target bytes and bilingual statements match the receiver frozen version. Existing audit argument: For n ≥ 2, Nat.minFac n is the least prime divisor ℓ, and the statement is kageyT n 1 = 2^ℓ, matching Proposition (firstcolumn) verbatim. There are no extra hypotheses. The reading notes state the published plain-language wording of the curated motivation, contribution and credit; statements, Target and audit are unchanged.",
+  "source_digest": "a05ce5e81382d57ec4fec55ba470c9335f8995167d7789b3eac8fa95bc1707cf",
+  "target_id": "proposition"
+}
