@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T(n,k)$ be the least $m>k$ such that $k^xm^y=c^n$ for some integers $c\\ge1$ and $1\\le x,y<n$. If $\\ell$ is the least prime divisor of $n\\ge2$, then $T(n,1)=2^\\ell$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Source eq. (works): m is admissible for (n,k) when k^x m^y = c^n with c ≥ 1, 1 ≤ x,y < n.\ndef kageyAdm (n k m : ℕ) : Prop :=\n  ∃ x y c : ℕ, 1 ≤ x ∧ x < n ∧ 1 ≤ y ∧ y < n ∧ 1 ≤ c ∧ k ^ x * m ^ y = c ^ n\n\n-- Source definition of T(n,k): the least integer m > k admissible for (n,k) (A343881).\nnoncomputable def kageyT (n k : ℕ) : ℕ :=\n  sInf {m : ℕ | k < m ∧ kageyAdm n k m}\n\n-- Proposition (first column): T(n,1) = 2^ℓ with ℓ the least prime divisor of n ≥ 2.\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n → kageyT n 1 = 2 ^ n.minFac\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-c183c533aeb2dc290958658b6b1c520baec07c40",
+  "reading": {
+    "en": {
+      "contribution": "For index one the condition reduces to requiring that some power of the candidate, with exponent at least one and below the row exponent, be a perfect power with the row exponent, where the candidate exceeds one. By the valuation criterion this forces every exponent in the prime factorization of the candidate to be a multiple of the row exponent divided by its greatest common divisor with that power's exponent, which is at least the least prime factor of the row exponent. The minimum, two raised to that least prime factor, is attained.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang in this note. The formula expressing the first-column entry as two raised to the value of A020639 at the row exponent is stated in OEIS A343881.",
+      "motivation": "OEIS A343881 states a formula for its first column. This target proves it, and it is the key to the collisions in composite rows.",
+      "statement": "Let $T(n,k)$ be the least $m>k$ such that $k^xm^y=c^n$ for some integers $c\\ge1$ and $1\\le x,y<n$. If $\\ell$ is the least prime divisor of $n\\ge2$, then $T(n,1)=2^\\ell$.",
+      "title": "First column: two raised to the least prime factor of the exponent"
+    },
+    "zh": {
+      "contribution": "当指标为一时，条件化为：候选数的某个次幂（次数至少为一且小于行指数）是以行指数为次数的完全幂，且候选数大于一。由赋值判据，候选数素因子分解中的每个指数都必须是行指数除以它与该次数的最大公因数所得之商的倍数，而该商不小于行指数的最小素因子。最小值，即以二为底、以该最小素因子为次数的幂，可以取到。",
+      "credit": "由 Haobo Ma 和 Wenlin Zhang 在本文中证明。将第一列的项表示为以二为底、以 A020639 在行指数处的值为次数的幂，这一公式由 OEIS A343881 给出。",
+      "motivation": "OEIS A343881 给出了其第一列的公式。本目标证明该公式，它也是合数行出现碰撞的关键。",
+      "statement": "设 $T(n,k)$ 为满足 $m>k$ 且存在整数 $c\\ge1$、$1\\le x,y<n$ 使 $k^xm^y=c^n$ 的最小 $m$。若 $\\ell$ 为 $n\\ge2$ 的最小素因子，则 $T(n,1)=2^\\ell$。",
+      "title": "第一列：以二为底、以指数的最小素因子为次数的幂"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-062652-DF51-FirstColumnTwoRaisedToTheLeastPrimeFactorOfTheExponent",
+  "review_scope": {
+    "boundary_cases": "$n=2$: $T(2,1)=4$; $n$ prime gives $2^n$.",
+    "correspondence": {
+      "conclusion": "$T(n,1)=2^{\\ell}$.",
+      "correspondence": "For n ≥ 2, Nat.minFac n is the least prime divisor ℓ, and the statement is kageyT n 1 = 2^ℓ, matching Proposition (firstcolumn) verbatim. There are no extra hypotheses.",
+      "definitions": "$T(n,k)$ as in A343881; $\\ell$ the least prime divisor of $n$.",
+      "hypotheses": "$n\\ge2$.",
+      "reviewer": "site-review-zfWU51GQBqp0_c--30rr0foKfbSjJfBquXvyAuFhwbQ",
+      "scope": "Original curated target direct-e0938299223c610e80531889 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $T(n,k)$ be the least $m>k$ such that $k^xm^y=c^n$ for some integers $c\\ge1$ and $1\\le x,y<n$. If $\\ell$ is the least prime divisor of $n\\ge2$, then $T(n,1)=2^\\ell$."
+    },
+    "dependencies": "Valuation criterion.",
+    "domains": "$n$ natural, $n\\ge2$.",
+    "nonvacuity": "Any $n\\ge2$.",
+    "preparer": "site-publication-c183c533aeb2dc290958658b6b1c520baec07c40",
+    "reviewer": "site-review-zfWU51GQBqp0_c--30rr0foKfbSjJfBquXvyAuFhwbQ",
+    "source_sha256": "a05ce5e81382d57ec4fec55ba470c9335f8995167d7789b3eac8fa95bc1707cf",
+    "target_digest": "f9297b48097382f0f7125351fc90dcb4b668232f950aa4f3cd479ebea8c3ceaf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 242",
+    "path": "README.md",
+    "prior_credit": "Proved by Haobo Ma and Wenlin Zhang in this note. The formula expressing the first-column entry as two raised to the value of A020639 at the row exponent is stated in OEIS A343881.",
+    "revision": "c183c533aeb2dc290958658b6b1c520baec07c40",
+    "sha256": "a05ce5e81382d57ec4fec55ba470c9335f8995167d7789b3eac8fa95bc1707cf"
+  },
+  "source_digest": "a05ce5e81382d57ec4fec55ba470c9335f8995167d7789b3eac8fa95bc1707cf",
+  "sources": {
+    "README.md": {
+      "sha256": "a05ce5e81382d57ec4fec55ba470c9335f8995167d7789b3eac8fa95bc1707cf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Source eq. (works): m is admissible for (n,k) when k^x m^y = c^n with c ≥ 1, 1 ≤ x,y < n.\ndef kageyAdm (n k m : ℕ) : Prop :=\n  ∃ x y c : ℕ, 1 ≤ x ∧ x < n ∧ 1 ≤ y ∧ y < n ∧ 1 ≤ c ∧ k ^ x * m ^ y = c ^ n\n\n-- Source definition of T(n,k): the least integer m > k admissible for (n,k) (A343881).\nnoncomputable def kageyT (n k : ℕ) : ℕ :=\n  sInf {m : ℕ | k < m ∧ kageyAdm n k m}\n\n-- Proposition (first column): T(n,1) = 2^ℓ with ℓ the least prime divisor of n ≥ 2.\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n → kageyT n 1 = 2 ^ n.minFac\n",
+    "state": "preparing",
+    "target_digest": "f9297b48097382f0f7125351fc90dcb4b668232f950aa4f3cd479ebea8c3ceaf"
+  },
+  "target_id": "proposition"
+}
